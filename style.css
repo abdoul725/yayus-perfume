@@ -1,0 +1,404 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #D4AF37;
+    --dark: #1a1a1a;
+    --light: #f9f7f2;
+    --white: #ffffff;
+    --gray: #666666;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Navigation --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: 0.4s;
+    background: transparent; /* Changed via JS on scroll */
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--gold);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- Hamburger Icon --- */
+.hamburger {
+    display: none; /* Hidden on Desktop */
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--dark);
+    transition: 0.3s;
+}
+
+/* --- Basket Icon --- */
+.basket-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--dark);
+}
+
+#basket-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--gold);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* --- Hero Section --- */
+.hero {
+    display: flex;
+    align-items: center;
+    padding: 150px 8% 80px;
+    min-height: 100vh;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.subtitle {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin: 10px 0 20px;
+    line-height: 1.1;
+}
+
+.hero-btns {
+    margin-top: 30px;
+}
+
+.btn-primary {
+    padding: 15px 35px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: var(--gold);
+}
+
+.btn-secondary {
+    padding: 15px 35px;
+    background: transparent;
+    border: 1px solid var(--dark);
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.hero-img {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-img img {
+    width: 85%;
+    border-radius: 5px;
+    box-shadow: 20px 20px 0px var(--gold);
+}
+
+/* --- Collection & Grid --- */
+.collection {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.4s;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 5px;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.price {
+    display: block;
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.add-to-cart {
+    width: 100%;
+    padding: 12px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* --- Message Us Section --- */
+.contact-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+}
+
+/* --- Checkout / Receipt --- */
+.receipt-container {
+    max-width: 550px;
+    margin: 120px auto;
+    background: var(--white);
+    padding: 40px;
+    border: 1px dashed #ccc;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.receipt-header h1 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 5px;
+    font-size: 2rem;
+}
+
+#pay-button {
+    width: 100%;
+    padding: 18px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 30px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+#pay-button:hover {
+    background: var(--dark);
+}
+
+/* --- Floating WhatsApp --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50px;
+    text-align: center;
+    padding: 15px;
+    box-shadow: 2px 4px 15px rgba(0,0,0,0.2);
+    z-index: 3000;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #128c7e;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    /* Show Hamburger on Mobile */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Side-sliding Menu */
+    nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Start off-screen */
+        width: 75%;
+        height: 100vh;
+        background: var(--white);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.4s ease-in-out;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    }
+
+    /* When menu is active */
+    nav ul.active {
+        right: 0;
+    }
+
+    nav ul li {
+        margin: 25px 0;
+    }
+
+    nav ul li a {
+        font-size: 1.2rem;
+    }
+
+    .close-menu {
+        display: block;
+        position: absolute;
+        top: 25px;
+        right: 30px;
+        font-size: 2rem;
+        cursor: pointer;
+    }
+
+    /* Stack Hero Content */
+    .hero {
+        flex-direction: column;
+        padding-top: 120px;
+        text-align: center;
+    }
+    .hero-img {
+        margin-top: 50px;
+        justify-content: center;
+        width: 100%;
+    }
+    .hero-img img {
+        width: 90%;
+        box-shadow: 10px 10px 0px var(--gold);
+    }
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .btn-primary {
+        margin-right: 0;
+    }
+}
+
+/* Hide close button on Desktop */
+@media (min-width: 769px) {
+    .close-menu {
+        display: none;
+    }
+}

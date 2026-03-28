@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Checkout | Yayus Perfume</title>
+</head>
+<body style="background-color: var(--light);">
+
+    <div class="receipt-container" style="max-width: 500px; margin: 80px auto; background: white; padding: 40px; border: 1px dashed #D4AF37; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-radius: 10px;">
+        <h1 style="text-align: center; font-family: 'Playfair Display'; letter-spacing: 3px; color: var(--dark);">YAYUS PERFUME</h1>
+        <p style="text-align: center; font-size: 0.9rem; color: var(--gray); margin-bottom: 20px;">Official Purchase Receipt</p>
+        
+        <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+        
+        <div id="receipt-details" style="margin: 20px 0;">
+            </div>
+
+        <div style="background: #fdfaf0; padding: 15px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid var(--gold);">
+            <p style="font-size: 0.85rem; color: #856404;">
+                <strong>Note:</strong> Clicking "Pay Now" will open WhatsApp to request our bank account details and confirm your delivery address.
+            </p>
+        </div>
+
+        <button id="pay-button" style="width: 100%; padding: 18px; background: var(--dark); color: white; border: none; cursor: pointer; font-weight: bold; letter-spacing: 1px; transition: 0.3s; border-radius: 5px;">
+            PAY NOW VIA WHATSAPP
+        </button>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="shop.html" style="color: var(--gray); font-size: 0.85rem; text-decoration: none;">&larr; Back to Shop</a>
+        </div>
+    </div>
+
+    <script>
+        // 1. Get the item saved in memory from the shop page
+        const item = JSON.parse(localStorage.getItem('pickedItem'));
+
+        if (item) {
+            document.getElementById('receipt-details').innerHTML = `
+                <div style="display: flex; gap: 20px; align-items: center; background: #fafafa; padding: 15px; border-radius: 8px;">
+                    <img src="${item.img}" width="100" style="border-radius: 5px; object-fit: cover;">
+                    <div style="flex: 1;">
+                        <h3 style="font-family: 'Playfair Display'; margin-bottom: 5px;">${item.name}</h3>
+                        <p style="color: var(--gold); font-weight: 600; font-size: 1.1rem;">${item.price}</p>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 20px; font-weight: bold; font-size: 1.2rem; border-top: 2px solid #eee; padding-top: 15px;">
+                    <span>Total Amount:</span>
+                    <span style="color: var(--dark);">${item.price}</span>
+                </div>
+            `;
+        } else {
+            // If someone visits checkout without picking an item
+            document.getElementById('receipt-details').innerHTML = "<p style='text-align:center;'>Your bag is empty.</p>";
+            document.getElementById('pay-button').style.display = 'none';
+        }
+
+        // 2. The WhatsApp Redirect Logic
+        document.getElementById('pay-button').addEventListener('click', () => {
+            if (item) {
+                const phoneNumber = "2349067458755"; // Your WhatsApp number
+                const message = `Hello Yayus Perfume! I like the ${item.name}. The price is ${item.price}. Can I get your account number for me to pay for it?`;
+                
+                // Encode the text so it works in a URL
+                const encodedMessage = encodeURIComponent(message);
+                
+                // Open WhatsApp in a new tab
+                window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+            }
+        });
+
+        // Hover effect for the button
+        const btn = document.getElementById('pay-button');
+        btn.onmouseover = () => btn.style.background = '#D4AF37';
+        btn.onmouseout = () => btn.style.background = '#1a1a1a';
+    </script>
+</body>
+</html>
